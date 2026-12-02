@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Чингиз Байна — full-stack разработчик</title>
+<meta name="description" content="Чингиз Байна — full-stack разработчик из Актобе: сайты, Telegram-боты и автоматизация. Проекты, достижения и контакты.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Чингиз Байна — full-stack разработчик">
+<meta property="og:description" content="Сайты, Telegram-боты и автоматизация — от идеи до живого адреса.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231d1d1f'/%3E%3Ctext x='32' y='42' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='26' font-weight='600' fill='%23f5f5f7' text-anchor='middle'%3E%D0%A7%D0%91%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens. Light is the default appearance; dark follows the system setting. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --tile: #f5f5f7;
+  --tile-on-alt: #ffffff;
+  --label: #1d1d1f;
+  --label-2: #6e6e73;
+  --label-dim: #86868b;
+  --separator: #d2d2d7;
+  --link: #0066cc;
+  --tint: #0071e3;
+  --tint-hover: #0077ed;
+  --on-tint: #ffffff;
+  --glass: rgba(251, 251, 253, 0.72);
+  --glass-line: rgba(0, 0, 0, 0.1);
+  --dark-tile: #000000;
+  --dark-tile-line: transparent;
+  --screen-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(0, 0, 0, 0.06);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --radius: 28px;
+  --gap: 12px;
+  --wrap: 1180px;
+  --nav-h: 48px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-alt: #000000;
+    --tile: #161617;
+    --tile-on-alt: #161617;
+    --label: #f5f5f7;
+    --label-2: #a1a1a6;
+    --label-dim: #6e6e73;
+    --separator: #424245;
+    --link: #2997ff;
+    --glass: rgba(22, 22, 23, 0.72);
+    --glass-line: rgba(255, 255, 255, 0.12);
+    --dark-tile: #000000;
+    --dark-tile-line: #2c2c2e;
+    --screen-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  background: var(--bg);
+  color: var(--label);
+  font: 400 1.0625rem/1.47 var(--font);
+  letter-spacing: -0.016em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+img, svg, canvas { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: rgba(0, 113, 227, 0.24); }
+:focus-visible { outline: 2px solid var(--tint); outline-offset: 3px; border-radius: 8px; }
+html { scrollbar-color: var(--separator) var(--bg); }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--tint); color: var(--on-tint); padding: 10px 16px; border-radius: 980px; font-size: .875rem;
+}
+.skip:focus { top: 10px; }
+
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gap)); margin-inline: auto; }
+
+/* ---------- Navigation: the only glass layer ---------- */
+/* The glass lives on a pseudo-element: backdrop-filter on the header itself would
+   trap the fixed mobile menu inside the 48px bar. */
+.nav { position: sticky; top: 0; z-index: 50; }
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--glass-line);
+}
+.nav-in {
+  width: min(1024px, 100% - 44px); margin-inline: auto; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.nav-name { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.02em; white-space: nowrap; }
+.nav-links { display: flex; gap: 32px; list-style: none; padding: 0; font-size: .8125rem; letter-spacing: -0.01em; }
+.nav-links a { color: var(--label); opacity: .8; transition: opacity .3s var(--ease); padding-block: 12px; }
+.nav-links a:hover { opacity: 1; }
+.nav-toggle { display: none; width: 44px; height: 44px; margin-right: -12px; position: relative; }
+.nav-toggle span {
+  position: absolute; left: 14px; width: 16px; height: 1.5px; border-radius: 2px; background: var(--label);
+  transition: transform .45s var(--ease), top .45s var(--ease);
+}
+.nav-toggle span:first-child { top: 18px; }
+.nav-toggle span:last-child { top: 25px; }
+.nav.open .nav-toggle span:first-child { top: 21.5px; transform: rotate(45deg); }
+.nav.open .nav-toggle span:last-child { top: 21.5px; transform: rotate(-45deg); }
+.menu {
+  position: fixed; inset: var(--nav-h) 0 0 0; background: var(--bg);
+  padding: 20px 32px 40px; overflow-y: auto;
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.menu ul { list-style: none; padding: 0; display: grid; gap: 4px; }
+.menu a {
+  display: block; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; padding: 8px 0;
+  opacity: 0; transform: translateY(-10px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+  transition-delay: calc(var(--i) * 40ms + 60ms);
+}
+.nav.open .menu { opacity: 1; }
+.nav.open .menu a { opacity: 1; transform: none; }
+
+/* ---------- Buttons & links ---------- */
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 11px 22px; border-radius: 980px;
+  background: var(--tint); color: var(--on-tint);
+  font-size: 1.0625rem; font-weight: 400; letter-spacing: -0.016em;
+  transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease);
+}
+.btn:hover { background: var(--tint-hover); }
+.btn:active { transform: scale(.98); }
+.btn--ghost { background: transparent; color: var(--link); box-shadow: inset 0 0 0 1px var(--link); }
+.btn--ghost:hover { background: var(--link); color: var(--on-tint); }
+.link {
+  display: inline-flex; align-items: center; gap: 2px; color: var(--link);
+  font-size: 1.0625rem; letter-spacing: -0.016em; min-height: 44px;
+}
+.link:hover { text-decoration: underline; text-underline-offset: .18em; }
+.link svg { width: .62em; height: .62em; margin-left: 3px; transition: transform .3s var(--ease); }
+.link:hover svg { transform: translateX(2px); }
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; padding: clamp(56px, 10vh, 112px) 22px clamp(64px, 10vh, 120px); }
+.hero-title {
+  font-size: clamp(3rem, 1.9rem + 4.6vw, 5rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.015em;
+}
+.hero-sub {
+  font-size: clamp(1.3125rem, 1.05rem + 1vw, 1.75rem); line-height: 1.2; letter-spacing: .004em;
+  max-width: 30ch; margin: 14px auto 0; color: var(--label);
+}
+.hero .cta { margin-top: 28px; }
+.portrait-wrap { width: clamp(220px, 26vw, 330px); margin: clamp(44px, 7vh, 72px) auto 0; perspective: 1100px; }
+.portrait {
+  --rx: 0deg; --ry: 0deg; --sx: 50%; --sy: 30%;
+  position: relative; aspect-ratio: 1; border-radius: 26%; overflow: hidden;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .7s var(--ease), box-shadow .7s var(--ease);
+  box-shadow: 0 40px 70px -36px rgba(0, 0, 0, 0.5), 0 12px 24px -16px rgba(0, 0, 0, 0.25);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(60% 60% at var(--sx) var(--sy), rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 60%);
+  mix-blend-mode: soft-light; opacity: 0; transition: opacity .6s var(--ease);
+}
+.portrait.tilting { transition: transform .15s linear, box-shadow .7s var(--ease); }
+.portrait.tilting::after { opacity: 1; }
+.hero-place { margin-top: 18px; color: var(--label-2); font-size: .875rem; letter-spacing: -0.01em; }
+
+/* ---------- Statement (words light up as you scroll) ---------- */
+.statement { padding: clamp(72px, 12vh, 140px) 0; }
+.statement-text {
+  font-size: clamp(1.75rem, 1.05rem + 2.6vw, 3rem); line-height: 1.16; font-weight: 600; letter-spacing: -0.012em;
+  max-width: 28ch;
+}
+.js.motion .statement-text .sw { color: var(--label-dim); transition: color .35s var(--ease); }
+.js.motion .statement-text .sw.lit { color: var(--label); }
+.facts { display: flex; flex-wrap: wrap; gap: 14px 48px; margin-top: 48px; }
+.facts div { display: grid; gap: 2px; }
+.facts dt { font-size: .875rem; color: var(--label-2); }
+.facts dd { margin: 0; font-size: 1.0625rem; font-weight: 500; }
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(72px, 11vh, 128px) 0; }
+.section--alt { background: var(--bg-alt); }
+.section-title { font-size: clamp(2.5rem, 1.6rem + 3vw, 3.5rem); line-height: 1.07; font-weight: 600; letter-spacing: -0.005em; }
+.section-sub { font-size: clamp(1.1875rem, 1rem + .7vw, 1.5rem); line-height: 1.25; color: var(--label-2); margin-top: 10px; max-width: 34ch; }
+.section-head { margin-bottom: clamp(32px, 5vw, 56px); }
+
+/* ---------- Achievements bento ---------- */
+.bento { display: grid; gap: var(--gap); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.b {
+  background: var(--tile-on-alt); border-radius: var(--radius); padding: clamp(28px, 3.2vw, 44px);
+  min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px;
+}
+.b--dark { background: var(--dark-tile); color: #f5f5f7; box-shadow: inset 0 0 0 1px var(--dark-tile-line); }
+.b--dark .b-text { color: #a1a1a6; }
+.b-first { grid-column: span 4; min-height: 420px; position: relative; overflow: hidden; }
+.b-genesis { grid-column: span 2; }
+.b-solve { grid-column: span 2; }
+.b-list { grid-column: span 4; justify-content: flex-start; }
+.b-big { font-size: clamp(3.25rem, 1.8rem + 5vw, 7rem); line-height: .95; font-weight: 700; letter-spacing: -0.035em; }
+.b-first .b-big { font-size: clamp(4rem, 2rem + 7vw, 9rem); }
+.b-genesis .b-big { font-size: clamp(3rem, 1.5rem + 3.5vw, 5rem); }
+.b-mid { font-size: clamp(2rem, 1.4rem + 1.8vw, 2.75rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+.b-text { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.38; color: var(--label-2); max-width: 32ch; }
+.b-text strong { color: var(--label); font-weight: 600; }
+.b--dark .b-text strong { color: #f5f5f7; }
+.b-note { font-size: .875rem; color: var(--label-2); }
+.b-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+.b-glow {
+  position: absolute; right: -12%; top: -30%; width: 70%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(41, 151, 255, .38), rgba(41, 151, 255, 0));
+  filter: blur(8px);
+}
+.events { list-style: none; padding: 0; margin-top: 18px; }
+.events li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 14px 0; border-top: 1px solid var(--separator);
+}
+.events li span:last-child { color: var(--label-2); text-align: right; }
+
+/* ---------- Project tiles ---------- */
+.tiles { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile {
+  position: relative; overflow: hidden; border-radius: var(--radius); background: var(--tile);
+  min-height: 660px; padding: 56px 36px 0; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.tile--wide { grid-column: 1 / -1; min-height: 800px; padding-top: 64px; }
+.tile--dark { background: var(--dark-tile); color: #f5f5f7; box-shadow: inset 0 0 0 1px var(--dark-tile-line); }
+.tile-title { font-size: clamp(2rem, 1.45rem + 1.5vw, 2.5rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+.tile--wide .tile-title { font-size: clamp(2.5rem, 1.5rem + 3vw, 3.5rem); }
+.tile-sub { font-size: clamp(1.0625rem, 1rem + .35vw, 1.3125rem); line-height: 1.33; margin: 8px auto 0; max-width: 30ch; }
+.tile--wide .tile-sub { max-width: 38ch; }
+.tile-meta { font-size: .875rem; color: var(--label-2); margin-top: 10px; }
+.tile--dark .tile-meta { color: #a1a1a6; }
+.tile-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-top: 6px; }
+.tile--dark .link { color: #2997ff; }
+.tile-media { margin-top: auto; padding-top: 40px; width: 100%; display: flex; justify-content: center; }
+
+.screen {
+  width: min(100%, 560px); margin-bottom: -56px; border-radius: 12px; overflow: hidden;
+  background: #ffffff; box-shadow: var(--screen-shadow);
+  transform-origin: 50% 100%;
+}
+.tile--wide .screen { width: min(100%, 1000px); margin-bottom: -96px; }
+.tile--dark .screen { background: #1d1d1f; box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .1); }
+.screen-bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; position: relative; }
+.screen-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(0, 0, 0, .14); }
+.tile--dark .screen-bar i { background: rgba(255, 255, 255, .2); }
+.screen-bar span {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-size: .6875rem; letter-spacing: 0; color: #6e6e73; background: rgba(0, 0, 0, .05);
+  padding: 2px 12px; border-radius: 6px; white-space: nowrap;
+}
+.tile--dark .screen-bar span { color: #a1a1a6; background: rgba(255, 255, 255, .08); }
+.screen img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.screen--game img { aspect-ratio: 5 / 2; }
+
+.term {
+  width: min(100%, 540px); margin-bottom: -40px; border-radius: 12px; overflow: hidden; text-align: left;
+  background: #1d1d1f; color: #f5f5f7; box-shadow: 0 34px 70px -34px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .1);
+  transform-origin: 50% 100%;
+}
+.term .screen-bar i { background: rgba(255, 255, 255, .2); }
+.term .screen-bar span { color: #a1a1a6; background: rgba(255, 255, 255, .08); }
+.term-body { padding: 20px 22px 64px; font-family: var(--mono); font-size: .8125rem; line-height: 1.7; letter-spacing: 0; }
+.term-cmd { color: #a1a1a6; }
+.term-cmd b { color: #f5f5f7; font-weight: 400; }
+.term table { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.term caption { text-align: left; color: #a1a1a6; padding-bottom: 6px; }
+.term th { text-align: left; font-weight: 400; color: #a1a1a6; padding: 2px 0; }
+.term td { padding: 2px 0; }
+.term th:not(:first-child), .term td:not(:first-child) { text-align: right; }
+.term .good td { color: #30d158; }
+.term .good td:first-child { color: #f5f5f7; }
+.term-foot { margin-top: 12px; color: #a1a1a6; }
+
+/* ---------- Full-stack section with the 3D crown ---------- */
+.engine { position: relative; background: #000; color: #f5f5f7; overflow: hidden; min-height: 100svh; display: flex; align-items: center; }
+.engine-visual { position: absolute; inset: 0 0 0 42%; }
+.engine-visual canvas { width: 100%; height: 100%; }
+.engine-in { position: relative; z-index: 1; padding: clamp(96px, 14vh, 160px) 0; pointer-events: none; }
+.engine-in a { pointer-events: auto; }
+.engine-title { font-size: clamp(2.75rem, 1.6rem + 4.2vw, 5rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; max-width: 11ch; }
+.engine-sub { font-size: clamp(1.1875rem, 1rem + .6vw, 1.5rem); line-height: 1.3; color: #a1a1a6; max-width: 26ch; margin-top: 18px; }
+.specs { display: grid; grid-template-columns: repeat(2, minmax(0, 14rem)); gap: 30px 44px; margin-top: 52px; }
+.specs dt { font-size: .875rem; color: #a1a1a6; }
+.specs dd { margin: 6px 0 0; font-size: 1.1875rem; line-height: 1.38; }
+
+/* ---------- Contact & footer ---------- */
+.contact { text-align: center; }
+.contact .section-title { max-width: 16ch; margin-inline: auto; }
+.contact p { font-size: clamp(1.1875rem, 1rem + .7vw, 1.5rem); line-height: 1.3; color: var(--label-2); margin: 14px auto 0; max-width: 30ch; }
+.contact .cta { margin-top: 30px; }
+.footer { background: var(--bg-alt); color: var(--label-2); font-size: .75rem; letter-spacing: -0.01em; border-top: 1px solid var(--separator); }
+.footer-in { width: min(980px, 100% - 44px); margin-inline: auto; padding: 18px 0 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.footer a { color: var(--label); }
+.footer a:hover { text-decoration: underline; }
+.footer nav { display: flex; gap: 20px; }
+
+/* ---------- Reveal: content stays visible if JS does not run ---------- */
+.js.motion .reveal { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }
+.js.motion .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Medium width ---------- */
+@media (max-width: 1068px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b-first, .b-list { grid-column: span 2; }
+  .b-genesis, .b-solve { grid-column: span 1; }
+  .tile { min-height: 600px; padding-inline: 28px; }
+  .tile--wide { min-height: 680px; }
+  .engine-visual { inset: 0 0 0 30%; }
+}
+/* ---------- Small width ---------- */
+@media (max-width: 734px) {
+  :root { --radius: 22px; }
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .bento { grid-template-columns: 1fr; }
+  .b-first, .b-genesis, .b-solve, .b-list { grid-column: auto; }
+  .b { min-height: 240px; }
+  .b-first { min-height: 320px; }
+  .events li { flex-direction: column; gap: 2px; }
+  .events li span:last-child { text-align: left; }
+  .tiles { grid-template-columns: 1fr; }
+  .tile, .tile--wide { min-height: 0; padding: 44px 20px 0; }
+  .tile-media { padding-top: 32px; }
+  .screen { margin-bottom: -28px; }
+  .tile--wide .screen { margin-bottom: -40px; }
+  .engine { display: block; min-height: 0; }
+  .engine-visual { position: relative; inset: auto; height: 340px; }
+  .engine-in { padding: 0 0 88px; }
+  .specs { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; }
+  .facts { gap: 18px 32px; }
+}
+@media (min-width: 735px) { .menu { display: none !important; } }
+
+/* ---------- Accessibility preferences ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .nav::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --label-2: #4a4a4f; --glass-line: rgba(0, 0, 0, .4); --separator: #86868b; }
+  .nav::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --label-2: #c7c7cc; --glass-line: rgba(255, 255, 255, .45); --separator: #86868b; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait, .btn, .link svg, .menu, .menu a, .nav-toggle span { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="nav-name" href="#top">Чингиз Байна</a>
+    <nav aria-label="Разделы">
+      <ul class="nav-links">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#achievements">Достижения</a></li>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#stack">Стек</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span><span></span></button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <ul>
+      <li><a href="#about" style="--i:0">Обо мне</a></li>
+      <li><a href="#achievements" style="--i:1">Достижения</a></li>
+      <li><a href="#projects" style="--i:2">Проекты</a></li>
+      <li><a href="#stack" style="--i:3">Стек</a></li>
+      <li><a href="#contact" style="--i:4">Контакты</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <h1 class="hero-title reveal">Чингиз Байна</h1>
+    <p class="hero-sub reveal" style="--d:100ms">Full-stack разработчик. Сайты, Telegram-боты и&nbsp;автоматизация&nbsp;— от&nbsp;идеи до&nbsp;живого адреса.</p>
+    <div class="cta reveal" style="--d:200ms">
+      <a class="btn" href="#projects">Смотреть проекты</a>
+      <a class="btn btn--ghost" href="#contact">Связаться</a>
+    </div>
+    <div class="portrait-wrap reveal" style="--d:300ms">
+      <div class="portrait" id="portrait">
+        <img src="assets/chingiz.webp" width="480" height="480" alt="Чингиз Байна" fetchpriority="high">
+      </div>
+    </div>
+    <p class="hero-place reveal" style="--d:380ms">Актобе, Казахстан</p>
+  </section>
+
+  <section class="statement wrap" id="about" aria-label="Обо мне">
+    <p class="statement-text" data-lit>Я full-stack разработчик из&nbsp;Актобе. Делаю сайты, Telegram-ботов и&nbsp;системы автоматизации&nbsp;— и&nbsp;довожу их&nbsp;до&nbsp;живого адреса, а&nbsp;не&nbsp;до&nbsp;макета. Почти все мои проекты родились на&nbsp;хакатонах: за&nbsp;несколько дней идея превращается в&nbsp;продукт, которым уже можно пользоваться.</p>
+    <dl class="facts reveal">
+      <div><dt>Учёба</dt><dd>Назарбаев Интеллектуальная школа</dd></div>
+      <div><dt>Город</dt><dd>Актобе, Казахстан</dd></div>
+      <div><dt>Работаю с</dt><dd>сайтами, ботами, данными</dd></div>
+    </dl>
+  </section>
+
+  <section class="section section--alt" id="achievements">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title reveal">Достижения.</h2>
+      </div>
+      <div class="bento">
+        <article class="b b--dark b-first reveal">
+          <span class="b-glow" aria-hidden="true"></span>
+          <p class="b-big">1&nbsp;место</p>
+          <p class="b-text">среди примерно 20&nbsp;команд&nbsp;— с&nbsp;проектом <strong>QUATATHON 2026</strong>: сайтом и&nbsp;кабинетом участника AI-хакатона.</p>
+        </article>
+        <article class="b b-genesis reveal" style="--d:80ms">
+          <p class="b-big">Топ-13</p>
+          <p class="b-text">из&nbsp;101 команды трека FinTech на&nbsp;<strong>Genesis Hackathon 2026</strong> в&nbsp;Астане.</p>
+          <p class="b-note">Предварительный рейтинг жюри.</p>
+        </article>
+        <article class="b b-solve reveal">
+          <p class="b-mid">Admin Lead</p>
+          <p class="b-text">Образовательное направление в&nbsp;оргкомитете <strong>SolveHub</strong>&nbsp;— кейс-чемпионата для школьников Актобе. Сделал сайт и&nbsp;Telegram-бота чемпионата.</p>
+        </article>
+        <article class="b b-list reveal" style="--d:80ms">
+          <h3 class="b-title">Хакатоны 2026</h3>
+          <ul class="events">
+            <li><span>Genesis Hackathon, FinTech</span><span>auditenv</span></li>
+            <li><span>Hack.IT, направление «Бизнес»</span><span>SalesPulse</span></li>
+            <li><span>GAMBIT Hackathon, AUTOMATE IT!</span><span>DALA WORKS</span></li>
+            <li><span>AEROO SPACE AI Competition</span><span>OrbitalGuard AI</span></li>
+            <li><span>Soup Kernel Challenge</span><span>команда Deplonia</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title reveal">Проекты.</h2>
+        <p class="section-sub reveal" style="--d:80ms">Сайты, боты, ИИ и&nbsp;одна игра. Большинство можно открыть прямо сейчас.</p>
+      </div>
+      <div class="tiles">
+        <article class="tile tile--dark tile--wide">
+          <h3 class="tile-title reveal">QUATATHON 2026</h3>
+          <p class="tile-sub reveal" style="--d:60ms">Сайт и&nbsp;кабинет участника AI-хакатона для школьников. Первое место среди примерно 20&nbsp;команд.</p>
+          <p class="tile-meta reveal" style="--d:120ms">React · Vite · Supabase</p>
+          <div class="tile-links reveal" style="--d:160ms">
+            <a class="link" href="https://quathack.onrender.com" target="_blank" rel="noopener">Открыть сайт<svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
+          </div>
+          <div class="tile-media">
+            <figure class="screen" data-open>
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>quathack.onrender.com</span></div>
+              <img src="assets/quathack.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Главная страница сайта QUATATHON 2026">
+            </figure>
+          </div>
+        </article>
+
+        <article class="tile">
+          <h3 class="tile-title reveal">SalesPulse</h3>
+          <p class="tile-sub reveal" style="--d:60ms">Проверяет визиты торговых представителей по&nbsp;GPS и&nbsp;сразу ставит задачи руководителю.</p>
+          <p class="tile-meta reveal" style="--d:120ms">Hack.IT · Python · JavaScript · Telegram-бот</p>
+          <div class="tile-links reveal" style="--d:160ms">
+            <a class="link" href="https://ha-kit.onrender.com" target="_blank" rel="noopener">Открыть демо<svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
+          </div>
+          <div class="tile-media">
+            <figure class="screen" data-open>
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>ha-kit.onrender.com</span></div>
+              <img src="assets/salespulse.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Главная страница SalesPulse">
+            </figure>
+          </div>
+        </article>
+
+        <article class="tile tile--dark">
+          <h3 class="tile-title reveal">auditenv</h3>
+          <p class="tile-sub reveal" style="--d:60ms">Среда, в&nbsp;которой ИИ учится находить ошибки в&nbsp;бухгалтерии компании.</p>
+          <p class="tile-meta reveal" style="--d:120ms">Genesis Hackathon 2026 · FinTech · Python</p>
+          <div class="tile-media">
+            <figure class="term" data-open>
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>auditenv</span></div>
+              <div class="term-body">
+                <p class="term-cmd">$ <b>uv run python -m auditenv.check</b></p>
+                <table>
+                  <caption>Базовые политики · 10 эпизодов</caption>
+                  <thead><tr><th scope="col">политика</th><th scope="col">F1</th><th scope="col">награда</th></tr></thead>
+                  <tbody>
+                    <tr class="good"><td>reconcile</td><td>1.000</td><td>0.957</td></tr>
+                    <tr><td>naive reconcile</td><td>0.273</td><td>−0.506</td></tr>
+                    <tr><td>random explorer</td><td>0.000</td><td>−0.807</td></tr>
+                    <tr><td>flag-everything</td><td>0.000</td><td>−1.000</td></tr>
+                  </tbody>
+                </table>
+                <p class="term-foot">3&nbsp;000 эпизодов проверки: 0 проблем</p>
+              </div>
+            </figure>
+          </div>
+        </article>
+
+        <article class="tile tile--dark">
+          <h3 class="tile-title reveal">OrbitalGuard AI</h3>
+          <p class="tile-sub reveal" style="--d:60ms">Оценивает риск столкновения спутников и&nbsp;подсказывает манёвр уклонения.</p>
+          <p class="tile-meta reveal" style="--d:120ms">AEROO SPACE AI Competition · Python · ML</p>
+          <div class="tile-links reveal" style="--d:160ms">
+            <a class="link" href="https://github.com/hinabaina/OrbitalGuard-AI" target="_blank" rel="noopener">Код на GitHub<svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
+          </div>
+          <div class="tile-media">
+            <figure class="screen" data-open>
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>OrbitalGuard AI</span></div>
+              <img src="assets/orbital.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Панель OrbitalGuard AI: ввод телеметрии и оценка риска">
+            </figure>
+          </div>
+        </article>
+
+        <article class="tile">
+          <h3 class="tile-title reveal">Youth Research Summit</h3>
+          <p class="tile-sub reveal" style="--d:60ms">Сайт исследовательского турнира: три языка и&nbsp;админка, где организаторы всё меняют сами.</p>
+          <p class="tile-meta reveal" style="--d:120ms">Astro · Tailwind CSS · Cloudflare Pages</p>
+          <div class="tile-links reveal" style="--d:160ms">
+            <a class="link" href="https://youth-lab.pages.dev" target="_blank" rel="noopener">Открыть сайт<svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
+          </div>
+          <div class="tile-media">
+            <figure class="screen" data-open>
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>youth-lab.pages.dev</span></div>
+              <img src="assets/youthlab.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Главная страница Youth Research Summit">
+            </figure>
+          </div>
+        </article>
+
+        <article class="tile">
+          <h3 class="tile-title reveal">Folio</h3>
+          <p class="tile-sub reveal" style="--d:60ms">Дневник, где страница дня собирается из&nbsp;фото, музыки и&nbsp;настроения.</p>
+          <p class="tile-meta reveal" style="--d:120ms">JavaScript · IndexedDB · Gemini API</p>
+          <div class="tile-links reveal" style="--d:160ms">
+            <a class="link" href="https://folio-25ns.onrender.com" target="_blank" rel="noopener">Открыть<svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
+            <a class="link" href="https://github.com/hinabaina/page-of-the-day" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
+          </div>
+          <div class="tile-media">
+            <figure class="screen" data-open>
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>folio-25ns.onrender.com</span></div>
+              <img src="assets/folio.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Первый экран дневника Folio">
+            </figure>
+          </div>
+        </article>
+
+        <article class="tile tile--dark">
+          <h3 class="tile-title reveal">DALA WORKS</h3>
+          <p class="tile-sub reveal" style="--d:60ms">2D-игра про автоматизацию: собери фабрику и&nbsp;запусти спутник из&nbsp;степи.</p>
+          <p class="tile-meta reveal" style="--d:120ms">GAMBIT Hackathon 2026 · Godot</p>
+          <div class="tile-links reveal" style="--d:160ms">
+            <a class="link" href="https://github.com/hinabaina/urban-robot" target="_blank" rel="noopener">Код на GitHub<svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
+          </div>
+          <div class="tile-media">
+            <figure class="screen screen--game" data-open>
+              <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>DALA WORKS</span></div>
+              <img src="assets/dalaworks.webp" width="1600" height="640" loading="lazy" decoding="async" alt="Титульный экран игры DALA WORKS: юрта, инженер и шахта в степи">
+            </figure>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="engine" id="stack">
+    <div class="engine-visual" aria-hidden="true"><canvas id="crown"></canvas></div>
+    <div class="wrap engine-in">
+      <h2 class="engine-title reveal">Full-stack. От&nbsp;вёрстки до&nbsp;деплоя.</h2>
+      <p class="engine-sub reveal" style="--d:80ms">Интерфейс, сервер, база данных, бот и&nbsp;выкладка&nbsp;— всё в&nbsp;одних руках.</p>
+      <dl class="specs reveal" style="--d:160ms">
+        <div><dt>Интерфейсы</dt><dd>React, Next.js, Astro, Vite, Tailwind CSS</dd></div>
+        <div><dt>Языки</dt><dd>JavaScript, TypeScript, Python</dd></div>
+        <div><dt>Сервер и&nbsp;данные</dt><dd>Supabase, Prisma, SQLite, Docker</dd></div>
+        <div><dt>Боты и&nbsp;ИИ</dt><dd>Telegram Bot API, Gemini API, машинное обучение</dd></div>
+        <div><dt>Выкладка</dt><dd>Render, Cloudflare Pages, GitHub Actions</dd></div>
+        <div><dt>Игры</dt><dd>Godot, GDScript</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <h2 class="section-title reveal">Есть идея? Давайте обсудим.</h2>
+      <p class="reveal" style="--d:80ms">Напишите в&nbsp;LinkedIn&nbsp;— отвечу и&nbsp;предложу, как это сделать.</p>
+      <div class="cta reveal" style="--d:160ms">
+        <a class="btn" href="https://www.linkedin.com/in/chingiz-baina-92b884322/" target="_blank" rel="noopener">Написать в&nbsp;LinkedIn</a>
+        <a class="btn btn--ghost" href="https://github.com/hinabaina" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <span>© 2026 Чингиз Байна. Актобе, Казахстан.</span>
+    <nav aria-label="Ссылки"><a href="https://www.linkedin.com/in/chingiz-baina-92b884322/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/hinabaina" target="_blank" rel="noopener">GitHub</a></nav>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(pointer: fine)').matches;
+  if (!reduce) root.classList.add('motion');
+
+  // Reveal sections as they enter.
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+  // Smooth scrolling.
+  let lenis = null;
+  if (!reduce && window.Lenis) lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  window.__lenis = lenis;
+  const navH = () => document.getElementById('nav').offsetHeight;
+  const goTo = hash => {
+    const target = hash === '#top' ? 0 : document.querySelector(hash);
+    if (target === null) return;
+    if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : -navH() + 1, duration: 1.3, easing: t => 1 - Math.pow(1 - t, 4) });
+    else if (target === 0) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', hash === '#top' ? location.pathname : hash);
+  };
+
+  // Mobile menu.
+  const nav = document.getElementById('nav');
+  const toggle = nav.querySelector('.nav-toggle');
+  const menu = document.getElementById('menu');
+  let menuTimer = 0;
+  const setMenu = open => {
+    clearTimeout(menuTimer);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.add('open')));
+      if (lenis) lenis.stop();
+      document.body.style.overflow = 'hidden';
+    } else {
+      nav.classList.remove('open');
+      menuTimer = setTimeout(() => { menu.hidden = true; }, reduce ? 0 : 400);
+      if (lenis) lenis.start();
+      document.body.style.overflow = '';
+    }
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+  matchMedia('(min-width: 735px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', ev => {
+      const hash = a.getAttribute('href');
+      if (hash.length < 2) return;
+      ev.preventDefault();
+      const wasOpen = nav.classList.contains('open');
+      if (wasOpen) setMenu(false);
+      wasOpen ? setTimeout(() => goTo(hash), 60) : goTo(hash);
+    });
+  });
+
+  // Statement: words light up with scroll progress.
+  const statement = document.querySelector('[data-lit]');
+  let words = [];
+  if (statement && !reduce) {
+    const parts = statement.textContent.split(/([ \t\n\r]+)/);
+    statement.textContent = '';
+    parts.forEach(part => {
+      if (!part) return;
+      if (/^[ \t\n\r]+$/.test(part)) { statement.appendChild(document.createTextNode(' ')); return; }
+      const s = document.createElement('span'); s.className = 'sw'; s.textContent = part; statement.appendChild(s);
+    });
+    words = [...statement.querySelectorAll('.sw')];
+  }
+  let lit = -1;
+  const updateStatement = vh => {
+    if (!words.length) return;
+    const r = statement.getBoundingClientRect();
+    const start = vh * 0.82, span = r.height + vh * 0.42;
+    const p = Math.min(1, Math.max(0, (start - r.top) / span));
+    const next = Math.round(p * words.length);
+    if (next === lit) return;
+    words.forEach((w, i) => w.classList.toggle('lit', i < next));
+    lit = next;
+  };
+
+  // Screens open up in 3D as they scroll into view.
+  const screens = [...document.querySelectorAll('[data-open]')];
+  // Start with every screen so the first frame sets their resting tilt; the observer then trims the set.
+  const visibleScreens = new Set(reduce ? [] : screens);
+  let lastY = -1, lastH = -1;
+  if (!reduce) {
+    const screenIO = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? visibleScreens.add(e.target) : visibleScreens.delete(e.target));
+      lastY = -1;
+    }, { rootMargin: '20% 0px 20% 0px' });
+    screens.forEach(s => screenIO.observe(s));
+  }
+  const updateScreens = vh => {
+    visibleScreens.forEach(el => {
+      // Measure the untransformed parent so the tilt never feeds back into its own progress.
+      const r = el.parentElement.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.62)));
+      const e = 1 - Math.pow(1 - p, 3);
+      el.style.transform = `perspective(1600px) translate3d(0, ${((1 - e) * 46).toFixed(1)}px, 0) rotateX(${((1 - e) * 26).toFixed(2)}deg) scale(${(0.9 + e * 0.1).toFixed(4)})`;
+    });
+  };
+
+  // Portrait leans toward the pointer.
+  const portrait = document.getElementById('portrait');
+  if (portrait && finePointer && !reduce) {
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', e => {
+      const r = portrait.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / (r.width * 1.6);
+      const y = (e.clientY - (r.top + r.height / 2)) / (r.height * 1.6);
+      const cx = Math.max(-1, Math.min(1, x)), cy = Math.max(-1, Math.min(1, y));
+      portrait.classList.add('tilting');
+      portrait.style.setProperty('--ry', (cx * 12).toFixed(2) + 'deg');
+      portrait.style.setProperty('--rx', (-cy * 10).toFixed(2) + 'deg');
+      portrait.style.setProperty('--sx', (50 + cx * 40).toFixed(1) + '%');
+      portrait.style.setProperty('--sy', (40 + cy * 40).toFixed(1) + '%');
+    });
+    hero.addEventListener('pointerleave', () => {
+      portrait.classList.remove('tilting');
+      portrait.style.setProperty('--rx', '0deg');
+      portrait.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  const frame = t => {
+    if (lenis) lenis.raf(t);
+    const y = window.scrollY, vh = innerHeight;
+    if (y !== lastY || vh !== lastH) {
+      lastY = y; lastH = vh;
+      updateStatement(vh);
+      updateScreens(vh);
+    }
+    requestAnimationFrame(frame);
+  };
+  if (!reduce) requestAnimationFrame(frame);
+})();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+// A particle shanyrak (the crown of a yurt) that assembles when the section appears.
+const canvas = document.getElementById('crown');
+const host = canvas.parentElement;
+const section = document.getElementById('stack');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = innerWidth <= 734;
+const N = small ? 4200 : 7600;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  host.remove();
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+camera.position.set(0, 0, 9.2);
+
+let seed = 21;
+const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const TAU = Math.PI * 2;
+const jitter = s => (R() - 0.5) * s;
+
+const shanyrak = () => {
+  const r = R();
+  if (r < 0.3) {
+    const t = R() * TAU, u = R() * TAU, rr = 0.12 * Math.sqrt(R()), R0 = 2.0;
+    return [(R0 + rr * Math.cos(u)) * Math.cos(t), rr * Math.sin(u), (R0 + rr * Math.cos(u)) * Math.sin(t)];
+  }
+  if (r < 0.72) {
+    const k = Math.floor(R() * 6), dir = Math.floor(k / 2) * Math.PI / 3, off = k % 2 ? 0.3 : -0.3;
+    const s = R() * 2 - 1, half = Math.sqrt(4 - off * off);
+    const px = s * half, pz = off, py = 0.7 * (1 - s * s);
+    return [px * Math.cos(dir) - pz * Math.sin(dir) + jitter(0.06), py + jitter(0.06), px * Math.sin(dir) + pz * Math.cos(dir) + jitter(0.06)];
+  }
+  const pole = Math.floor(R() * 40), a = pole / 40 * TAU, s = R(), rad = 2.0 + s * 1.7;
+  return [rad * Math.cos(a) + jitter(0.03), -s * 1.25 + jitter(0.03), rad * Math.sin(a) + jitter(0.03)];
+};
+
+const target = new Float32Array(N * 3), cur = new Float32Array(N * 3), colors = new Float32Array(N * 3);
+const sizes = new Float32Array(N), rnd = new Float32Array(N), speed = new Float32Array(N);
+const white = new THREE.Color('#f5f5f7'), blue = new THREE.Color('#2997ff'), cyan = new THREE.Color('#64d2ff');
+for (let i = 0; i < N; i++) {
+  const [x, y, z] = shanyrak();
+  target.set([x, y, z], i * 3);
+  const u = R() * 2 - 1, t = R() * TAU, k = Math.sqrt(1 - u * u), rad = 8 + R() * 6;
+  cur.set(reduce ? [x, y, z] : [rad * k * Math.cos(t), rad * u, rad * k * Math.sin(t)], i * 3);
+  const c = R() < 0.24 ? blue : R() < 0.08 ? cyan : white;
+  colors.set([c.r, c.g, c.b], i * 3);
+  sizes[i] = R() < 0.05 ? 2.4 + R() : 0.7 + R() * 0.9;
+  rnd[i] = R();
+  speed[i] = 0.02 + R() * 0.05;
+}
+
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(cur, 3).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+geo.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1));
+const uniforms = { uTime: { value: 0 }, uPR: { value: renderer.getPixelRatio() }, uScale: { value: 30 } };
+const mat = new THREE.ShaderMaterial({
+  uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    attribute float aSize; attribute float aRnd; attribute vec3 color;
+    uniform float uTime, uPR, uScale;
+    varying vec3 vColor; varying float vFade;
+    void main() {
+      vec3 p = position;
+      float a = aRnd * 6.2831;
+      p += vec3(sin(uTime * 0.9 + a * 3.0), cos(uTime * 0.7 + a * 5.0), sin(uTime * 0.8 + a * 7.0)) * 0.022;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = aSize * uPR * uScale * (0.8 + 0.2 * sin(uTime * 2.0 + a * 11.0)) / -mv.z;
+      vColor = color;
+      vFade = smoothstep(15.0, 6.5, -mv.z);
+    }`,
+  fragmentShader: `
+    varying vec3 vColor; varying float vFade;
+    void main() {
+      float d = length(gl_PointCoord - 0.5);
+      float a = smoothstep(0.5, 0.0, d); a *= a;
+      gl_FragColor = vec4(vColor, a * (0.35 + 0.65 * vFade));
+    }`,
+});
+const group = new THREE.Group();
+group.add(new THREE.Points(geo, mat));
+scene.add(group);
+
+const size = () => {
+  const w = host.clientWidth, h = host.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  // Keep the whole crown (radius ~3.7 units) inside the frame at any aspect ratio.
+  const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+  group.scale.setScalar(Math.min(0.82, (0.9 * halfH * camera.aspect) / 3.7));
+};
+new ResizeObserver(size).observe(host);
+size();
+
+let running = false, assembling = false, raf = 0;
+const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+section.addEventListener('pointermove', e => {
+  const r = section.getBoundingClientRect();
+  pointer.tx = (e.clientX - r.left) / r.width - 0.5;
+  pointer.ty = (e.clientY - r.top) / r.height - 0.5;
+}, { passive: true });
+
+const clock = new THREE.Clock();
+let spin = 0;
+const render = () => {
+  const dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
+  uniforms.uTime.value = t;
+  if (assembling) {
+    const frames = dt * 60;
+    let moving = 0;
+    for (let i = 0; i < N * 3; i += 3) {
+      const s = 1 - Math.pow(1 - speed[i / 3], frames);
+      const dx = target[i] - cur[i], dy = target[i + 1] - cur[i + 1], dz = target[i + 2] - cur[i + 2];
+      cur[i] += dx * s; cur[i + 1] += dy * s; cur[i + 2] += dz * s;
+      if (dx * dx + dy * dy + dz * dz > 1e-5) moving++;
+    }
+    geo.attributes.position.needsUpdate = true;
+    if (!moving) assembling = false;
+  }
+  const r = section.getBoundingClientRect();
+  const progress = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+  spin += dt * 0.12;
+  pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 3);
+  pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 3);
+  group.rotation.set(1.05 - progress * 0.6 + pointer.y * 0.2, spin + progress * 1.4 + pointer.x * 0.35, 0);
+  renderer.render(scene, camera);
+  if (running && !reduce) raf = requestAnimationFrame(render);
+};
+
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) {
+    if (!running) {
+      running = true;
+      if (!reduce && !assembling && cur[0] !== target[0]) assembling = true;
+      clock.getDelta();
+      if (reduce) render(); else raf = requestAnimationFrame(render);
+    }
+  } else {
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+}, { threshold: 0.05 }).observe(section);
+addEventListener('resize', () => { if (reduce) render(); });
+</script>
+</body>
+</html>
